@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zombie Tent Adventure</title>
+</head>
+<body>
+
+<h1>🏕️ Zombie Survival Adventure</h1>
+
+<h3 id="health">Health: 100 ❤️</h3>
+<h3 id="inventory">Inventory: Empty 🎒</h3>
+
+<p>You hear zombies outside your tent...</p>
+
+<button onclick="makeChoice('search')">Search Tent</button>
+<button onclick="makeChoice('fight')">Fight Zombie</button>
+<button onclick="makeChoice('run')">Run Away</button>
+
+<h2 id="result"></h2>
+
+<script>
+async function makeChoice(choice) {
+    const res = await fetch("/choice", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ choice })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("result").innerText = data.message;
+    document.getElementById("health").innerText = "Health: " + data.health + " ❤️";
+    document.getElementById("inventory").innerText =
+        "Inventory: " + (data.inventory.length ? data.inventory.join(", ") : "Empty 🎒");
+}
+</script>
+
+</body>
+</html>
